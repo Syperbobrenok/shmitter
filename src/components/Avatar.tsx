@@ -1,9 +1,13 @@
-import {useDispatch, useSelector} from "react-redux";
-import {changeAvatar, changeName} from "../features/user/userSlice.js";
+import {changeAvatar, changeName} from "../features/user/userSlice.ts";
+import {useAppDispatch, useAppSelector} from "../app/hooks.ts";
 
-const Avatar = ({size}) => {
-    const {avatar, name} = useSelector(state => state.user);
-    const dispatch = useDispatch();
+interface Props {
+    size?: string;
+}
+
+const Avatar = ({size}: Props) => {
+    const {avatar, name} = useAppSelector(state => state.user);
+    const dispatch = useAppDispatch();
 
     return (
         <img
